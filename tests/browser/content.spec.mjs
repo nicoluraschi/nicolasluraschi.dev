@@ -30,11 +30,12 @@ test('selected work runs Marginalia, RunHub, then Winnow', async ({ page }) => {
   expect(titles.map((title) => title.trim().split(/\s/)[0])).toEqual(['Marginalia', 'RunHub', 'Winnow']);
 });
 
-test('Winnow is tagged in progress, with no link and no figure until it works', async ({ page }) => {
+test('Winnow links its home page and screenshot, and says it is not usable yet', async ({ page }) => {
   const winnow = projects(page).filter({ has: page.locator('h3', { hasText: 'Winnow' }) });
   await expect(winnow.locator('h3 .tag')).toHaveText('in progress');
-  await expect(winnow.locator('a')).toHaveCount(0);
-  await expect(winnow.locator('figure')).toHaveCount(0);
+  await expect(winnow).toContainText('not usable yet; the screenshot is its public home page');
+  await expect(winnow.locator('h3 .site a')).toHaveAttribute('href', 'https://winnow.page');
+  await expect(winnow.locator('figure.shot a')).toHaveAttribute('href', '/img/winnow.png');
 });
 
 test('Marginalia is tagged limited sign-up', async ({ page }) => {
