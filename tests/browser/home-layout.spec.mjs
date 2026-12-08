@@ -35,7 +35,7 @@ for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     const sites = page.locator('.work h3 .site');
-    await expect(sites).toHaveCount(2);
+    await expect(sites).toHaveCount(3);
     for (const site of await sites.all()) {
       await expect(site).toHaveText(/^· /);
       const lines = await site.evaluate((el) => new Set(
