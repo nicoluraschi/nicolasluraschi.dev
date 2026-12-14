@@ -33,7 +33,7 @@ test('selected work runs Marginalia, RunHub, then Winnow', async ({ page }) => {
 test('Winnow links its home page and screenshot, and says it is not usable yet', async ({ page }) => {
   const winnow = projects(page).filter({ has: page.locator('h3', { hasText: 'Winnow' }) });
   await expect(winnow.locator('h3 .tag')).toHaveText('in progress');
-  await expect(winnow).toContainText('not usable yet; the screenshot is its public home page');
+  await expect(winnow).toContainText('Not usable yet; the screenshot is its public home page');
   await expect(winnow.locator('h3 .site a')).toHaveAttribute('href', 'https://winnow.page');
   await expect(winnow.locator('figure.shot a')).toHaveAttribute('href', '/img/winnow.png');
 });
@@ -68,7 +68,16 @@ test('experience runs newest first, starting with independent product work', asy
     ['Independent product work', 'Head of Technology', 'Software Engineer, junior to senior']);
 });
 
+test('the employer and job titles appear only in Experience', async ({ page }) => {
+  for (const name of ['Neocoast', 'Head of Technology']) {
+    const sections = await page.locator('main section').filter({ hasText: name }).evaluateAll(
+      (els) => els.map((el) => el.getAttribute('aria-labelledby')));
+    expect(sections).toEqual(['exp-h']);
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', new RegExp(name));
+  }
+});
+
 test('an About section carries the languages line', async ({ page }) => {
   const about = page.getByRole('region', { name: 'About' });
-  await expect(about).toContainText('Spanish (native) · English: professional working proficiency (B2)');
+  await expect(about).toContainText('Spanish (native), English (professional working proficiency, B2)');
 });
