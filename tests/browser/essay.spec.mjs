@@ -164,9 +164,9 @@ test('the cross-review loop is a readable list of steps with a two-round limit',
 
 test('who writes the code is stated per tier, and Codex needs consent', async ({ page }) => {
   await open(page, 1280);
-  for (const id of ['#tools', '#who']) {
-    await expect(page.locator(id)).toContainText('separate agent writes the code and the tests');
-  }
+  // Said once, on the role cards; the tools list only names each tool.
+  await expect(page.locator('#who')).toContainText('separate agent writes the code and the tests');
+  await expect(page.locator('#tools')).not.toContainText('separate agent');
   // Consent is stated once, plainly, where a team reads it, and kept on the Codex detail.
   await expect(page.locator('#team')).toContainText('only on projects where that\'s allowed');
   await expect(page.locator('#tools')).toContainText('where that\'s allowed');
@@ -176,18 +176,20 @@ test('who writes the code is stated per tier, and Codex needs consent', async ({
   await expect(page.locator('#second-opinion > p').first()).toContainText('where that\'s allowed');
 });
 
-test('the page opens with what this means for a team, backed by experience', async ({ page }) => {
+test('the page ends with what this means for a team, backed by experience', async ({ page }) => {
   await open(page, 1280);
-  await expect(page.locator('.essay-head .meta')).toHaveText('Last updated November 2026');
+  await expect(page.locator('.essay-head .meta')).toHaveText('Last updated December 2026');
   // The date line keeps its own space below, so it doesn't read as part of the lead.
   const meta = await box(page.locator('.essay-head .meta'));
   const lead = await box(page.locator('.essay-head .lead'));
   expect(lead.top - meta.bottom).toBeGreaterThanOrEqual(16);
-  await expect(page.locator('.essay-body > section').first()).toHaveAttribute('id', 'team');
+  await expect(page.locator('.essay-body > section').last()).toHaveAttribute('id', 'team');
   const team = page.locator('#team');
   await expect(team.locator('h2')).toHaveText('What this means for a team');
   await expect(team).toContainText('nine years');
-  await expect(team).toContainText('Head of Technology');
+  await expect(team).toContainText('engineering leadership');
+  // The employer and job titles stay on the home page's Experience section.
+  for (const name of ['Neocoast', 'Head of Technology']) await expect(page.locator('main')).not.toContainText(name);
   // Not yet used on a client repo: the copy describes the design, not past experience.
   await expect(team).toContainText("built to work in repos I don't own");
   await expect(team).not.toContainText('the setup works in repos');
@@ -197,18 +199,19 @@ test('the page opens with what this means for a team, backed by experience', asy
   // The setup itself is public; the essay points to it once.
   await expect(team.locator('a[href="https://github.com/nicoluraschi/ai-dev-workflow"]')).toHaveCount(1);
   // Every sensitive change gets a code audit; only high-risk work adds a threat model.
-  await expect(team).toContainText('gets a code audit before it merges, and high-risk work a threat model too');
+  await expect(team).toContainText('A code audit before merge on any sensitive change, however small, and a threat model on high-risk work');
   await expect(page.locator('#principles')).toHaveCount(0);
 });
 
 test('the page says the setup keeps changing, and why', async ({ page }) => {
   await open(page, 1280);
-  await expect(page.locator('.lead')).toContainText('I keep refining it');
+  // Said once, in its own section, not again in the lead.
+  await expect(page.locator('.lead')).not.toContainText('refining');
   const section = page.locator('#improves');
   await expect(section.locator('h2')).toHaveText('A setup that keeps changing');
   const opening = section.locator('p').first();
   await expect(opening).toContainText('None of this is fixed');
-  for (const source of ['my own sessions', 'audits of the setup itself', 'the wider community']) {
+  for (const source of ['my own sessions', 'audits of the setup itself', 'other developers']) {
     await expect(opening).toContainText(source);
   }
 });
