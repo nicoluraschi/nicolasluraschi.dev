@@ -46,6 +46,31 @@ The pre-commit hook (`lefthook.yml`) runs gitleaks and, on commits touching HTML
 static checks (`npm run check:static` and `check:html`: no network, no browser). CI (`.github/workflows/ci.yml`) runs gitleaks over the full
 history, then `npm run check` (adds the self-tests and browser checks) and `npm run check:external`.
 
+## Verification
+
+The deterministic check for each area a change can touch. A gate runs the rows for the areas a diff
+touches instead of an AI review of finished code; a `gap` row names the tool that would fill it,
+and adding one is its own approved change. Browser rows run `npx playwright test` with the files
+listed, written below as `pw: <files>` (all under `tests/browser/`).
+
+| Area | Check | Runs in | Checks | Not covered |
+|---|---|---|---|---|
+| Performance | gap — Lighthouse CI on both pages | — | — | page weight, LCP, CLS beyond the font-swap shift |
+| Data and queries | n/a — no database | — | — | — |
+| Migrations | n/a — no database | — | — | — |
+| Security | `npm run check:static` · `gitleaks detect --redact` | check:static: pre-commit (HTML/CSS commits only, so a new top-level file or a `_config.yml` edit is first checked in CI) · CI; gitleaks: `protect --staged` at pre-commit, `detect` over the history in CI | in `index.html` and `how-i-work/index.html`: no `<script>`, `<style>`, style attribute, `on*` handler or `javascript:` URL; no unexcluded top-level path is published (`_config.yml`); no secret in the history | scripts or handlers in served SVG (`favicon.svg`); files added under a site directory (`img/`, `fonts/`, `how-i-work/`); no CSP (a meta CSP is possible; header-only directives such as `frame-ancestors` are not on GitHub Pages) |
+| Robustness | n/a — static files, no runtime input | — | — | — |
+| UI | `npm run check:static` · `pw: overflow.spec.mjs home-layout.spec.mjs content.spec.mjs essay.spec.mjs print.spec.mjs font-swap.spec.mjs palette.spec.mjs marker.spec.mjs screenshots.spec.mjs` | check:static: pre-commit (HTML/CSS commits) · CI; pw: CI | CSS colours only through custom properties, no gradients or shadows, black on white in print; no placeholder text or links; no sideways scroll at 320–1280px, layout and section order, the essay's structure, print styles, font-swap shift ≤ 0.02, palette per DESIGN.md, link markers, screenshot links | visual diffs (no screenshot baseline); browsers other than Chromium |
+| Accessibility | `npm run check:static` · `pw: a11y.spec.mjs focus.spec.mjs tap-targets.spec.mjs contrast.spec.mjs motion.spec.mjs` | check:static: pre-commit (HTML/CSS commits) · CI; pw: CI | token contrast in both schemes; axe in light and dark mode, visible keyboard focus, 44px tap targets for header and contact links at 320px, rendered AA contrast, no link transitions under reduced motion | tap size of other links (project, inline, essay contents); animations and non-link transitions under reduced motion; screen-reader announcement order |
+| Supply chain | gap — `npm audit` and `pip-audit` (dev toolchain only; nothing is served) | — | — | advisories in the Playwright, html-validate and coverage toolchain |
+| API compatibility | n/a — no API | — | — | — |
+| Maintainability | `npm run check:html` · `npm run test:py` | check:html: pre-commit (HTML/CSS commits) · CI; test:py: CI | HTML validity; the check script's self-tests at ≥85% coverage | CSS lint |
+| Operability | n/a — GitHub Pages serves static files; `npm run check:external` (CI) catches dead outbound links | — | — | — |
+| SEO and i18n | `npm run check:static` | pre-commit (HTML/CSS commits only, so a `robots.txt` or `sitemap.xml` edit is first checked in CI) · CI | Open Graph and Twitter tags, a 1200x630 card, favicons, `robots.txt`, a sitemap listing both pages, internal links | ranking and structured data; i18n n/a — English only |
+
+LLM evals and Privacy: no row — the site calls no model and collects nothing (no forms, scripts or
+analytics).
+
 ## Conventions
 - Semantic HTML, mobile-first CSS, light and dark through `prefers-color-scheme`. One font,
   Fraunces (`--font`, and `--font-display` for `h1` and the pull quote, which differ only in the
