@@ -16,7 +16,7 @@ Hand-written HTML + one CSS file. No JavaScript, no build step. Direction "H3" (
 - Keep contrast at WCAG AA or better. If a colour changes, recompute: text 4.5:1, large text and UI 3:1.
 
 ## Structure (home)
-header > main (hero, About, How I work with AI, Selected work, Experience, Toolbox, Contact) > footer.
+header > main (hero, Selected work, About, How I work with AI, Experience, Toolbox, Contact) > footer.
 - Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, one paragraph). Two columns from 45em.
 - About: `.prose` paragraphs, the last one the languages line.
 - How I work with AI: `.prose` paragraphs, the last one the link to `/how-i-work`.
