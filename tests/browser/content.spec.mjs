@@ -9,10 +9,10 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('sections run About, How I work with AI, Selected work, Experience, Toolbox, Contact', async ({ page }) => {
+test('sections run Selected work, About, How I work with AI, Experience, Toolbox, Contact', async ({ page }) => {
   const sections = await page.locator('main h2.sec-h').allTextContents();
   expect(sections.map((s) => s.trim())).toEqual(
-    ['About', 'How I work with AI', 'Selected work', 'Experience', 'Toolbox', 'Contact']);
+    ['Selected work', 'About', 'How I work with AI', 'Experience', 'Toolbox', 'Contact']);
 });
 
 test('the hero body is a single lead paragraph', async ({ page }) => {
