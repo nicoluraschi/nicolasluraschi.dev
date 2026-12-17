@@ -51,7 +51,7 @@
       <section id="tools">
         <h2>The tools</h2>
         <ul>
-          <li><strong>Claude Code</strong> (Anthropic) is the main agent. Smaller, cheaper models handle search and lookups.</li>
+          <li><strong>Claude Code</strong> (Anthropic) is the main agent. Smaller, cheaper models handle search and lookups, and implement high-risk work from the plan I approved.</li>
           <li><strong>Codex CLI</strong> (OpenAI) is the second opinion: a different provider, read-only, and used only where that's allowed.</li>
           <li><strong>Zed</strong> is where I read and review the code.</li>
           <li><strong>GitHub</strong> holds every change as a small pull request.</li>
@@ -84,7 +84,7 @@
           <li><strong>Plan, then wait for my "go".</strong> The plan states what's in, what's out, how we'll know it works, and every blocking assumption as a question. No code before I approve it.</li>
           <li><strong>Tests first.</strong> A failing test, then the code that makes it pass.</li>
           <li><strong>Review in proportion to risk.</strong> Routine work gets an automated code review. High-risk work also gets a security threat model, a written spec and, where allowed, Codex's critique.</li>
-          <li><strong>Prove it.</strong> "Done" means real test output, not a claim that it passed.</li>
+          <li><strong>Prove it.</strong> "Done" means real test output and the repo's own checks, not a claim that it passed. When a feature has a result a person can see, the agent also runs the app and checks it against the plan.</li>
           <li><strong>One small PR per concern</strong>, each in its own isolated copy of the repository, so parallel sessions never collide.</li>
         </ol>
       </section>
@@ -105,7 +105,7 @@
           <tbody>
             <tr><th scope="row">Plan</th><td data-lane="Trivial">Short plan, my "go"</td><td data-lane="Light">Plan with its test cases, my "go"</td><td data-lane="High-risk">Written spec, then a plan, my "go"</td></tr>
             <tr><th scope="row">Tests</th><td data-lane="Trivial">Tests first</td><td data-lane="Light">Tests first</td><td data-lane="High-risk">Tests first</td></tr>
-            <tr><th scope="row">Review</th><td data-lane="Trivial">Suite, coverage and scope check</td><td data-lane="Light">Automated code review</td><td data-lane="High-risk">A deeper automated code review; on sensitive changes, a multi-agent review I launch</td></tr>
+            <tr><th scope="row">Review</th><td data-lane="Trivial">Suite, coverage, the repo's checks and a scope check</td><td data-lane="Light">The same, plus an automated code review</td><td data-lane="High-risk">The same checks, a deeper automated code review; on sensitive changes, a multi-agent review I launch</td></tr>
             <tr><th scope="row">Second provider</th><td data-lane="Trivial">No</td><td data-lane="Light">No</td><td data-lane="High-risk">Where allowed, Codex critiques the spec and the plan, and the final diff on sensitive changes</td></tr>
             <tr><th scope="row">Security</th><td data-lane="Trivial">Code audit if it touches a sensitive path</td><td data-lane="Light">Risk triage and a code audit</td><td data-lane="High-risk">Threat model, design review and code audit</td></tr>
           </tbody>
@@ -138,24 +138,25 @@
           <ul>
             <li>Changes on the main branch.</li>
             <li>A commit while the last test run was red.</li>
-            <li>Finishing while a security audit is still pending.</li>
+            <li>A commit, push or pull request while a security audit is still owed.</li>
           </ul>
         </figure>
         <p>Some checks are triggered by what the change is, not by anyone remembering to ask:</p>
         <ul>
           <li><strong>A security audit in a clean context.</strong> It sees the change and its plan, never the conversation that produced them, so it judges the code, not the reasoning behind it. A critical finding blocks the work by default.</li>
-          <li><strong>Data checks.</strong> A migration gets a migration-safety review; a schema or constraint change, a data-integrity review.</li>
+          <li><strong>Design reviews for data and performance.</strong> A change to the data model gets a data-integrity review while it's still a design, and structural work a performance review. A migration gets a migration-safety review before it ships.</li>
           <li><strong>Observability.</strong> A new endpoint, background job or integration gets its logging and error tracking written with it.</li>
         </ul>
+        <p>Finished code also goes through deterministic tools, not only AI opinions. Each repository is set up to declare a check for each area a change can break, such as security, accessibility or performance, and every change runs the checks for the areas it touches. An area with no check is reported as a gap, not passed over.</p>
         <p>When in doubt, the agent stops and asks.</p>
       </section>
 
       <section id="improves">
         <h2>A setup that keeps changing</h2>
         <p>None of this is fixed. AI tools change month to month, so I treat the setup like code: versioned, changed in small reviewed steps, each with a reason. The reasons come from what my own sessions show, from periodic audits of the setup itself, and from practices other developers have tested, which I adopt only when they prove useful here.</p>
-        <p>Every review step logs what it found and how much of it I accepted. Usage audits read real sessions to show what each step costs in tokens and time. Together they show which checks pay for themselves, and the process changes when one doesn't.</p>
-        <p>The numbers also stop bad changes. A proposed rule for skipping Codex's review was dropped when a test against past reviews showed it would have skipped one that found blocking problems.</p>
-        <p>The setup also helps me learn. For stacks I'm currently learning, like TypeScript and Node.js, each plan lists the concepts the work will use, each pull request adds them to a backlog, and a weekly study session I run myself works through it.</p>
+        <p>Every review step logs what it found and how much of it I accepted, and a bug found after merge is traced back to the pull request it came from, so a check is judged by what gets past it too. Usage audits read real sessions to show what each step costs in tokens and time. Together they show which checks pay for themselves, and the process changes when one doesn't.</p>
+        <p>The numbers also stop bad changes. A proposed rule for skipping Codex's review was dropped when a test against past reviews showed it would have skipped one that found blocking problems. The same logs retired the AI reviews of finished code for data and performance: none of their findings had been accepted, so deterministic checks replaced them.</p>
+        <p>The setup also helps me learn. For stacks I'm currently learning, like TypeScript and Node.js, each plan lists the concepts the work will use, each pull request adds them to a backlog, and a weekly study session I run myself works through it. After a high-risk merge, it also offers a walk through what changed.</p>
       </section>
 
       <section id="team">
