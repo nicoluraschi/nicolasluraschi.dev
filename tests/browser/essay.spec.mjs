@@ -222,7 +222,8 @@ test('the security and data checks claim no more than the setup does', async ({ 
   await expect(guardrails).toContainText('A critical finding blocks the work by default');
   await expect(guardrails).not.toContainText('override');
   await expect(guardrails).toContainText('A migration gets a migration-safety review');
-  await expect(guardrails).toContainText('a schema or constraint change, a data-integrity review');
+  await expect(guardrails).toContainText("gets a data-integrity review while it's still a design");
+  await expect(guardrails).toContainText('Finished code also goes through deterministic tools, not only AI opinions');
 });
 
 test('the hooks list is three plain rules, without internals', async ({ page }) => {
