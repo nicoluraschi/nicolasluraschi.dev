@@ -226,7 +226,7 @@ h3 {
 .hero { padding-block: var(--space-5) var(--space-5); border-bottom: 1px solid var(--hair); }
 .role { margin: var(--space-3) 0 var(--space-4); font-size: 1.125rem; line-height: var(--leading-snug); }
 .lead { margin: 0 0 var(--space-4); font-size: 1.25rem; line-height: 1.5; }
-.meta { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.meta { margin: 0; color: var(--muted); font-size: var(--text-base); }
 .hero-body { margin-top: var(--space-4); } /* one column: space below the location line */
 
 /* ---------- Home: selected work ---------- */
@@ -290,7 +290,7 @@ h3 {
   letter-spacing: 0;
   vertical-align: 0.2em;
 }
-.note { margin: 0 0 var(--space-6); color: var(--muted); font-size: 0.9375rem; max-width: var(--measure); }
+.note { margin: 0 0 var(--space-6); color: var(--muted); font-size: var(--text-base); max-width: var(--measure); }
 
 /* ---------- Home: experience, toolbox ---------- */
 .org { margin-bottom: var(--space-5); font-size: var(--text-lg); line-height: var(--leading-snug); }

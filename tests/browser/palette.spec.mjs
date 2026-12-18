@@ -49,3 +49,25 @@ for (const scheme of SCHEMES) {
     for (const tag of found.tags) expect(tag).toEqual([tokens.accent, tokens.surface]);
   });
 }
+
+// Review item 7: meta lines and notes are muted, so they sit at the body size to stay legible.
+for (const width of [320, 1280]) {
+  test(`meta lines and notes use the body text size at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const { url } of PAGES) {
+      await page.goto(url);
+      const { base, sizes } = await page.evaluate(() => {
+        const el = document.createElement('span');
+        el.style.fontSize = 'var(--text-base)';
+        document.body.append(el);
+        const base = getComputedStyle(el).fontSize;
+        el.remove();
+        const sizes = [...document.querySelectorAll('.meta, .note')]
+          .map((node) => `${node.className} ${getComputedStyle(node).fontSize}`);
+        return { base, sizes };
+      });
+      expect(sizes.length).toBeGreaterThan(0);
+      for (const size of sizes) expect(size).toMatch(new RegExp(` ${base}$`));
+    }
+  });
+}
