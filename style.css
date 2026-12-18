@@ -355,6 +355,7 @@ h3 {
   font-weight: 500;
   letter-spacing: -0.015em;
 }
+.sec-h + .pullquote { margin-top: 0; max-width: var(--measure); }   /* home: the label's own space and the prose measure */
 .pullquote span {
   display: block;
   font-family: var(--font);     /* a small label: the body-size fallback, not the display one */

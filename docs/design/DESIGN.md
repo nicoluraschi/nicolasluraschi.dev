@@ -19,7 +19,7 @@ Hand-written HTML + one CSS file. No JavaScript, no build step. Direction "H3" (
 header > main (hero, Selected work, About, How I work with AI, Experience, Toolbox, Contact) > footer.
 - Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, at most two sentences; a `p.meta` key-facts line; `ul.links` with CV, LinkedIn and Email, the same targets as Contact). Two columns from 45em.
 - About: `.prose` paragraphs, the last one the languages line.
-- How I work with AI: `.prose` paragraphs, the last one the link to `/how-i-work`.
+- How I work with AI: the essay's `.pullquote`, word for word (`tests/browser/content.spec.mjs` compares them), then one `.prose` paragraph and a last `.prose` with the link to `/how-i-work`. Under the `.sec-h` the pull-quote drops its top margin and keeps the prose measure.
 - Work item: `<article class="work">` with `.work-text` and an optional `<figure class="shot">`, whose image links to its own full-size PNG (readable on phones, where it renders small). An item with no figure is valid. Until Winnow works, its text says it is not usable yet and that the screenshot is its public home page. In the `h3`, the "· domain" pair is wrapped in `span.site` (nowrap) so the dot never wraps alone. A project's stack is `dl.stack`, one `div` per layer (`dt` label + `dd` items): Backend, Frontend, Data & hosting, Quality, Operations, AI.
 - Job: `<article class="job">`; `.job-head` holds the `h3` (title only) and `p.dates`; content is a `ul` or a `p`. Newest first: Independent product work, then the `p.org` line and the Neocoast roles. A `.org` that follows a `.job` gets its own hairline and space above, so it heads the roles below it.
 - Toolbox: `dl.toolbox`, one `div` per row (`dt` + `dd`). Add or remove rows freely.
