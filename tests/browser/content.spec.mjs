@@ -41,6 +41,28 @@ test('the How I work with AI section links the essay', async ({ page }) => {
   await expect(ai.locator('a[href="/how-i-work"]')).toHaveCount(1);
 });
 
+test('the How I work with AI section is the pull quote, one paragraph and the essay link', async ({ page }) => {
+  const ai = page.getByRole('region', { name: 'How I work with AI' });
+  await expect(ai.locator('.pullquote')).toHaveCount(1);
+  await expect(ai.locator('p.prose')).toHaveCount(2);
+  await expect(ai.locator('p.prose').last().locator('a[href="/how-i-work"]')).toHaveCount(1);
+});
+
+test('the home pull quote matches the essay one word for word', async ({ page }) => {
+  const home = await page.getByRole('region', { name: 'How I work with AI' }).locator('.pullquote').textContent();
+  await page.goto('/how-i-work/');
+  const essay = await page.locator('.pullquote').textContent();
+  expect(home.trim()).toBe(essay.trim());
+});
+
+test('at 1280px the home pull quote keeps the measure of the prose under it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const ai = page.getByRole('region', { name: 'How I work with AI' });
+  const quote = await ai.locator('.pullquote').evaluate((el) => getComputedStyle(el).maxWidth);
+  const prose = await ai.locator('p.prose').first().evaluate((el) => getComputedStyle(el).maxWidth);
+  expect(quote).toBe(prose);
+});
+
 test('selected work runs Marginalia, RunHub, then Winnow', async ({ page }) => {
   const titles = await projects(page).locator('h3').allTextContents();
   expect(titles.map((title) => title.trim().split(/\s/)[0])).toEqual(['Marginalia', 'RunHub', 'Winnow']);
