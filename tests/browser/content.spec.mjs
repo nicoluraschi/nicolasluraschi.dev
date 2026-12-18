@@ -142,6 +142,16 @@ test('experience runs newest first, starting with independent product work', asy
     ['Independent product work', 'Head of Technology', 'Software Engineer, junior to senior']);
 });
 
+test('each employed role keeps to three to five bullets, so it scans at a glance', async ({ page }) => {
+  const roles = page.locator('.job').filter({ has: page.locator('ul') });
+  await expect(roles).toHaveCount(2);
+  for (const role of await roles.all()) {
+    const count = await role.locator('li').count();
+    expect(count).toBeGreaterThanOrEqual(3);
+    expect(count).toBeLessThanOrEqual(5);
+  }
+});
+
 test('the employer and job titles appear only in Experience', async ({ page }) => {
   for (const name of ['Neocoast', 'Head of Technology']) {
     const sections = await page.locator('main section').filter({ hasText: name }).evaluateAll(
