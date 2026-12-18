@@ -17,7 +17,7 @@ Hand-written HTML + one CSS file. No JavaScript, no build step. Direction "H3" (
 
 ## Structure (home)
 header > main (hero, Selected work, About, How I work with AI, Experience, Toolbox, Contact) > footer.
-- Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, one paragraph). Two columns from 45em.
+- Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, at most two sentences; a `p.meta` key-facts line; `ul.links` with CV, LinkedIn and Email, the same targets as Contact). Two columns from 45em.
 - About: `.prose` paragraphs, the last one the languages line.
 - How I work with AI: `.prose` paragraphs, the last one the link to `/how-i-work`.
 - Work item: `<article class="work">` with `.work-text` and an optional `<figure class="shot">`, whose image links to its own full-size PNG (readable on phones, where it renders small). An item with no figure is valid. Until Winnow works, its text says it is not usable yet and that the screenshot is its public home page. In the `h3`, the "· domain" pair is wrapped in `span.site` (nowrap) so the dot never wraps alone. A project's stack is `dl.stack`, one `div` per layer (`dt` label + `dd` items): Backend, Frontend, Data & hosting, Quality, Operations, AI.

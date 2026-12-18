@@ -15,9 +15,25 @@ test('sections run Selected work, About, How I work with AI, Experience, Toolbox
     ['Selected work', 'About', 'How I work with AI', 'Experience', 'Toolbox', 'Contact']);
 });
 
-test('the hero body is a single lead paragraph', async ({ page }) => {
-  await expect(page.locator('.hero-body p')).toHaveCount(1);
-  await expect(page.locator('.hero-body p.lead')).toHaveCount(1);
+test('the hero lead is one paragraph of at most two sentences', async ({ page }) => {
+  const lead = page.locator('.hero-body p.lead');
+  await expect(lead).toHaveCount(1);
+  const sentences = (await lead.textContent()).trim().split(/(?<=[.!?])\s+/);
+  expect(sentences.length).toBeLessThanOrEqual(2);
+});
+
+test('the hero body has one muted key-facts line under the lead', async ({ page }) => {
+  // .meta is in palette.spec's muted list, which checks its colour.
+  await expect(page.locator('.hero-body p')).toHaveCount(2);
+  await expect(page.locator('.hero-body p.lead + p.meta')).toHaveCount(1);
+});
+
+test('the hero links the CV, LinkedIn and email, as Contact does', async ({ page }) => {
+  const hrefs = (scope) => page.locator(`${scope} .links a`).evaluateAll(
+    (links) => links.map((a) => a.getAttribute('href')));
+  const hero = await hrefs('.hero-body');
+  expect(hero).toHaveLength(3);
+  expect(hero).toEqual(await hrefs('#contact'));
 });
 
 test('the How I work with AI section links the essay', async ({ page }) => {
