@@ -277,7 +277,7 @@ h3 {
 }
 .stack-more[open] > summary { list-style-type: disclosure-open; }
 .stack-more > summary:focus-visible { outline-offset: -3px; } /* inside its box: the opened rows start right below */
-.site { white-space: nowrap; } /* the "·" separator wraps with its link, never alone */
+.work h3 + .site { margin-top: calc(var(--space-2) - var(--space-3)); } /* the domain line sits close under its title */
 .tag {
   display: inline-block;
   padding: 0 0.45rem;
