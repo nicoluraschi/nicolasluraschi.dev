@@ -29,6 +29,39 @@ test('the hero body has one muted key-facts line under the lead', async ({ page 
   await expect(page.locator('.hero-body p.lead + p.meta')).toHaveCount(1);
 });
 
+test('the key-facts line names the work, not a stack or availability', async ({ page }) => {
+  await expect(page.locator('.hero-body p.meta')).toHaveText(
+    'Backend and product engineering · Tech leadership · AI-first delivery');
+});
+
+for (const width of [320, 768, 1280]) {
+  test(`at ${width}px the key-facts line breaks only between phrases`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => document.fonts.ready);
+    const phrases = page.locator('.hero-body p.meta span');
+    await expect(phrases).toHaveCount(3);
+    const lines = await phrases.evaluateAll((spans) => spans.map((s) => s.getClientRects().length));
+    expect(lines).toEqual([1, 1, 1]);
+  });
+}
+
+test('the lead says the code was written by hand before going AI-first', async ({ page }) => {
+  await expect(page.locator('.hero-body p.lead')).toContainText('after years of writing code by hand');
+});
+
+test('availability is said once, in Contact, as an invitation', async ({ page }) => {
+  await expect(page.locator('main')).not.toContainText('Open to');
+  await expect(page.locator('#contact')).toContainText(
+    'For senior engineering or technical lead work, email me or find me on LinkedIn.');
+});
+
+test('the home descriptions name no stack', async ({ page }) => {
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
+    const content = await page.locator(selector).getAttribute('content');
+    expect(content).not.toMatch(/Rails|PostgreSQL/);
+  }
+});
+
 test('the hero links the CV, LinkedIn and email, as Contact does', async ({ page }) => {
   const hrefs = (scope) => page.locator(`${scope} .links a`).evaluateAll(
     (links) => links.map((a) => a.getAttribute('href')));
@@ -174,7 +207,28 @@ test('the employer and job titles appear only in Experience', async ({ page }) =
   }
 });
 
-test('an About section carries the languages line', async ({ page }) => {
+test('an About section carries the languages line, without a certificate level', async ({ page }) => {
   const about = page.getByRole('region', { name: 'About' });
-  await expect(about).toContainText('Spanish (native), English (professional working proficiency, B2)');
+  await expect(about).toContainText(
+    'Spanish (native), English (professional working proficiency; nine years working daily with US teams)');
+  await expect(about).not.toContainText(/\bB2\b/);
+});
+
+test('About says the return to hands-on work was a choice', async ({ page }) => {
+  await expect(page.getByRole('region', { name: 'About' })).toContainText(
+    'In 2026 I went back to hands-on engineering, bringing that leadership perspective with me.');
+});
+
+test('Head of Technology names the month on a platform outside the stack, without its languages', async ({ page }) => {
+  const role = page.locator('.job').filter({ has: page.locator('h3', { hasText: 'Head of Technology' }) });
+  await expect(role).toContainText('a month covering a microservices platform outside my stack');
+  await expect(role).not.toContainText(/Java|Node\.js/);
+});
+
+test('the essay drops the misreadable lines about cheaper models and walkthroughs', async ({ page }) => {
+  await page.goto('/how-i-work/');
+  const main = page.locator('main');
+  await expect(main).not.toContainText('cheaper');
+  await expect(main).not.toContainText('walk through what changed');
+  await expect(main).toContainText('Smaller models handle search and lookups.');
 });

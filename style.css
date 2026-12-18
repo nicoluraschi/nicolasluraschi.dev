@@ -229,6 +229,7 @@ h3 {
 .lead { margin: 0 0 var(--space-4); font-size: 1.25rem; line-height: 1.5; }
 .meta { margin: 0; color: var(--muted); font-size: var(--text-base); }
 .hero-body { margin-top: var(--space-4); } /* one column: space below the location line */
+.hero-body .meta span { white-space: nowrap; } /* the key-facts line breaks only between phrases */
 
 /* ---------- Home: selected work ---------- */
 .work {
