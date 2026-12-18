@@ -9,10 +9,10 @@ Hand-written HTML + one CSS file. No JavaScript, no build step. Direction "H3" (
 ## Rules when editing copy
 - Do not add JavaScript, extra fonts, extra accent colours, gradients, shadows or emoji.
 - Colours come only from the custom properties in `:root` (light) and the `prefers-color-scheme: dark` block. Never hard-code a colour in markup or in a rule (`scripts/check.py` fails on one, and on gradients and shadows).
-- Accent is for links, the pull-quote rule, the focus ring, the section labels (`.sec-h`, the pull-quote label), the stack and toolbox labels (`.stack dt`, `.toolbox dt`), the `.tag` (accent text and border on `--surface`) and the diagram numbers (`.flow .n`, `.loop .n`). Nothing else: dates, meta lines and notes stay `--muted` (`tests/browser/palette.spec.mjs`).
+- Accent is for links, the pull-quote rule, the focus ring, the section labels (`.sec-h`, the pull-quote label), the stack and toolbox labels (`.stack dt`, `.toolbox dt`), the stack disclosure's summary and its marker (`.stack-more summary`), the `.tag` (accent text and border on `--surface`) and the diagram numbers (`.flow .n`, `.loop .n`). Nothing else: dates, meta lines and notes stay `--muted` (`tests/browser/palette.spec.mjs`).
 - `--surface` is tinted toward the accent; it fills image frames, diagram cards and tags.
 - Links stay underlined. External links (`https:`) get the arrow automatically; do not add one by hand.
-- Tap targets in header/contact links stay >= 44px (`min-height: 2.75rem`).
+- Tap targets in header/contact links and the stack disclosure's summary stay >= 44px (`min-height: 2.75rem`).
 - Keep contrast at WCAG AA or better. If a colour changes, recompute: text 4.5:1, large text and UI 3:1.
 
 ## Structure (home)
@@ -21,7 +21,7 @@ header > main (hero, Selected work, About, How I work with AI, Experience, Toolb
 - Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, at most two sentences; a `p.meta` key-facts line; `ul.links` with CV, LinkedIn and Email, the same targets as Contact). Two columns from 45em.
 - About: `.prose` paragraphs, the last one the languages line.
 - How I work with AI: the essay's `.pullquote`, word for word (`tests/browser/content.spec.mjs` compares them), then one `.prose` paragraph and a last `.prose` with the link to `/how-i-work`. Under the `.sec-h` (beside it from 70em, level with "In one line") the pull-quote drops its top margin and keeps the prose measure.
-- Work item: `<article class="work">` with `.work-text` and an optional `<figure class="shot">`, whose image links to its own full-size PNG (readable on phones, where it renders small). An item with no figure is valid. Until Winnow works, its text says it is not usable yet and that the screenshot is its public home page. In the `h3`, the "· domain" pair is wrapped in `span.site` (nowrap) so the dot never wraps alone. A project's stack is `dl.stack`, one `div` per layer (`dt` label + `dd` items): Backend, Frontend, Data & hosting, Quality, Operations, AI.
+- Work item: `<article class="work">` with `.work-text` and an optional `<figure class="shot">`, whose image links to its own full-size PNG (readable on phones, where it renders small). An item with no figure is valid. Until Winnow works, its text says it is not usable yet and that the screenshot is its public home page. In the `h3`, the "· domain" pair is wrapped in `span.site` (nowrap) so the dot never wraps alone. A project's stack is a `dl.stack`, one `div` per layer (`dt` label + `dd` items): Backend, Frontend and AI, those it has, always shown. Then a `details.stack-more`, closed by default, whose `summary` names what it holds and whose own `dl.stack` holds Data & hosting, Quality and Operations. No JavaScript.
 - Job: `<article class="job">`; `.job-head` holds the `h3` (title only) and `p.dates`; content is a `ul` or a `p`. Newest first: Independent product work, then the `p.org` line and the Neocoast roles. A `.org` that follows a `.job` gets its own hairline and space above, so it heads the roles below it.
 - Toolbox: `dl.toolbox`, one `div` per row (`dt` + `dd`). Add or remove rows freely. From 45em each row is `dt` | `dd`; from 70em the rows stack in the right column.
 - Contact: the CV link is `.cv` (largest, bold). It is a text link, not a button.
@@ -44,7 +44,7 @@ Light: bg #F6F1EB, surface #ECE0D3, text #1E1915, muted #5C5047, hairline #DDD0C
 Dark: bg #15110E, surface #241B15, text #F0E8E0, muted #B9A898, hairline #3A2E25, accent #EE9466.
 Lowest pair: light accent on surface, 4.99:1. Every rendered text pair is checked in both schemes by `tests/browser/contrast.spec.mjs`.
 Font fallback: while Fraunces loads, `"Fraunces fallback"` (body) and `"Fraunces fallback display"` (`h1`, `.pullquote` but not its label, through `--font-display`) are Liberation Serif with `size-adjust` and ascent/descent overrides, so Linux barely moves on the swap. Charter and Georgia (Apple, Windows) are untuned: they already wrap like Fraunces. Nothing changes once Fraunces has loaded. A swap scoring more than 0.02 layout shift at any tested width (only movement inside the 800px-tall viewport counts, as in Core Web Vitals) fails `tests/browser/font-swap.spec.mjs` (CI runs it on Linux); after changing copy above the fold, re-tune if it does.
-Print: black on white in either scheme (the only colours outside the tokens, inside `@media print`); no header, skip link or contents; external links show their URL.
+Print: black on white in either scheme (the only colours outside the tokens, inside `@media print`); no header, skip link or contents; stack disclosures print open, without their summary (Chromium, Safari 18.4+, Firefox 143+); external links show their URL.
 Favicon: "NL" monogram in the accent (`favicon.svg`, swaps to the dark accent; `favicon.png` 32px fallback). Link-preview card: `img/og.png`, 1200x630, rendered from `scripts/_og-card.html`.
 
 ## Not done yet

@@ -90,6 +90,42 @@ test('each project has a labelled stack with known labels', async ({ page }) => 
   }
 });
 
+// The first stack shows these layers; the rest sit in a closed disclosure (DESIGN.md, Work item).
+const SHOWN = ['Backend', 'Frontend', 'AI'];
+const FOLDED = ['Data & hosting', 'Quality', 'Operations'];
+const SUMMARIES = {
+  Marginalia: 'Hosting, quality and operations',
+  RunHub: 'Hosting, quality and operations',
+  Winnow: 'Hosting and quality',
+};
+const projectName = async (project) => (await project.locator('h3').textContent()).trim().split(' ')[0];
+const inOrder = (labels, order) => expect(labels).toEqual(order.filter((label) => labels.includes(label)));
+
+test('each project shows Backend, Frontend and AI, and folds hosting, quality and operations', async ({ page }) => {
+  for (const project of await projects(page).all()) {
+    const shown = (await project.locator('.work-text > dl.stack dt').allTextContents()).map((l) => l.trim());
+    const folded = (await project.locator('details.stack-more dl.stack dt').allTextContents()).map((l) => l.trim());
+    expect(shown.length).toBeGreaterThan(0);
+    expect(folded.length).toBeGreaterThan(0);
+    inOrder(shown, SHOWN);
+    inOrder(folded, FOLDED);
+  }
+});
+
+test('each stack disclosure starts closed, with a summary naming what it holds', async ({ page }) => {
+  for (const project of await projects(page).all()) {
+    const name = await projectName(project);
+    const details = project.locator('details.stack-more');
+    await expect(details).toHaveCount(1);
+    await expect(details).not.toHaveAttribute('open');
+    await expect(details.locator('summary')).toHaveText(SUMMARIES[name]);
+    await expect(details.locator('summary')).toHaveAccessibleName(SUMMARIES[name]);
+    await expect(details.locator('dd').first()).toBeHidden();
+    await details.locator('summary').click();
+    await expect(details.locator('dd').first()).toBeVisible();
+  }
+});
+
 test('job headings are named by title only, with dates beside them', async ({ page }) => {
   const headings = page.locator('.job h3');
   await expect(headings).toHaveCount(3);

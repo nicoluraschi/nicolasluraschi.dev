@@ -140,7 +140,8 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible {
+a:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
@@ -262,6 +263,20 @@ h3 {
   color: var(--accent);
 }
 .stack dd { display: inline; margin: 0; }
+/* Hosting, quality and operations fold into a native disclosure, closed by default. The summary
+   is one line whose line-height makes the 44px tap target; the browser's triangle marks its state. */
+.stack-more > summary {
+  display: list-item;
+  list-style-type: disclosure-closed;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 2.75rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.stack-more[open] > summary { list-style-type: disclosure-open; }
+.stack-more > summary:focus-visible { outline-offset: -3px; } /* inside its box: the opened rows start right below */
 .site { white-space: nowrap; } /* the "·" separator wraps with its link, never alone */
 .tag {
   display: inline-block;
@@ -556,6 +571,12 @@ h3 {
     --accent: #000;
   }
   .skip, .site-header, .toc { display: none; }
+  /* Closed stack rows still print, without their summary. A browser without ::details-content
+     keeps them hidden, so it keeps the summary to show they exist. */
+  @supports selector(::details-content) {
+    .stack-more > summary { display: none; }
+    .stack-more::details-content { display: block; content-visibility: visible; }
+  }
   a[href^="https:"]::after {
     content: " (" attr(href) ")";
     display: inline;

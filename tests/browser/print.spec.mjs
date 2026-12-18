@@ -54,6 +54,21 @@ for (const scheme of SCHEMES) {
   });
 }
 
+test('a closed stack disclosure prints its rows, without its summary', async ({ page }) => {
+  await page.goto('/');
+  await page.emulateMedia({ media: 'print' });
+  const result = await page.evaluate(() => ({
+    closed: document.querySelectorAll('details.stack-more:not([open])').length,
+    hiddenRows: [...document.querySelectorAll('.stack-more dd')].filter((dd) => !dd.checkVisibility()).length,
+    rows: document.querySelectorAll('.stack-more dd').length,
+    summaries: [...document.querySelectorAll('.stack-more summary')].map((s) => getComputedStyle(s).display),
+  }));
+  expect(result.closed).toBe(3);
+  expect(result.rows).toBeGreaterThan(0);
+  expect(result.hiddenRows).toBe(0);
+  expect(result.summaries).toEqual(['none', 'none', 'none']);
+});
+
 test('a printed external URL wraps instead of running past a narrow page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/');

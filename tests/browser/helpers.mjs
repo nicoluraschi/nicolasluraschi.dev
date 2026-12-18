@@ -220,7 +220,7 @@ export async function contrastFailures(page) {
   return failures;
 }
 
-const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], summary, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export async function focusFailures(page) {
   const count = await page.locator(FOCUSABLE).count();
@@ -267,7 +267,7 @@ export async function focusFailures(page) {
 }
 
 export async function tapTargetFailures(page) {
-  const links = await page.locator('.site-header a, .links a').evaluateAll((els) =>
+  const links = await page.locator('.site-header a, .links a, .stack-more summary').evaluateAll((els) =>
     els.map((el) => ({ text: el.textContent.trim(), height: el.getBoundingClientRect().height })));
   return links
     .filter((link) => link.height < 44)

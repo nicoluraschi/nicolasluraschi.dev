@@ -22,6 +22,18 @@ for (const { url } of PAGES) {
   }
 }
 
+for (const scheme of SCHEMES) {
+  test(`/ has no axe violations with every stack disclosure open in ${scheme} mode`, async ({ page }) => {
+    await page.goto('/');
+    await assertScheme(page, scheme);
+    const summaries = page.locator('.stack-more summary');
+    await expect(summaries).toHaveCount(3);
+    for (const summary of await summaries.all()) await summary.click();
+    await expect(page.locator('details.stack-more[open]')).toHaveCount(3);
+    expect(await violationIds(page)).toEqual([]);
+  });
+}
+
 test('an image without alt is reported as image-alt', async ({ page }) => {
   await page.goto(fixtureUrl('axe-no-alt.html'));
   await assertScheme(page, 'light');
