@@ -31,16 +31,20 @@ for (const width of [320, 1280]) {
 }
 
 for (const width of [320, 768, 1280]) {
-  test(`at ${width}px each project's separator stays on the line of its link`, async ({ page }) => {
+  // UI/UX review item 7: every project's domain sits on its own line under its title.
+  test(`at ${width}px each project's domain is a line of its own under its title`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
-    const sites = page.locator('.work h3 .site');
-    await expect(sites).toHaveCount(3);
-    for (const site of await sites.all()) {
-      await expect(site).toHaveText(/^· /);
-      const lines = await site.evaluate((el) => new Set(
-        [...el.getClientRects()].map((r) => Math.round(r.top))).size);
-      expect(lines).toBe(1);
+    const projects = page.locator('.work');
+    await expect(projects).toHaveCount(3);
+    for (const project of await projects.all()) {
+      await expect(project.locator('h3 a')).toHaveCount(0);
+      const site = project.locator('h3 + p.site');
+      await expect(site.locator('a')).toHaveCount(1);
+      await expect(site).not.toContainText('·');
+      const title = await box(project.locator('h3'));
+      const domain = await box(site);
+      expect(domain.top).toBeGreaterThanOrEqual(title.bottom);
     }
   });
 }
