@@ -1,5 +1,5 @@
 /* nicolasluraschi.dev: single stylesheet, no JavaScript.
-   Direction H3 (Fraunces), terracotta palette. Mobile-first; breakpoints at 45em, plus 70em for the essay's contents column. */
+   Direction H3 (Fraunces), terracotta palette. Mobile-first; breakpoints at 45em, plus 70em for the essay's contents column and the home section labels. */
 
 /* ---------- Font: Fraunces, self-hosted (SIL OFL 1.1, see /fonts/OFL.txt) ----------
    Latin subset, variable: optical size 9-144, weight 400-700. About 62 KB. */
@@ -521,6 +521,25 @@ h3 {
     top: var(--space-5);
     margin-bottom: 0;
   }
+}
+
+/* Home: a single-column section (prose or the toolbox) puts its label in the hero's left column,
+   level with the first line of the content, which takes the right column. Selected work and
+   Experience keep the label above: their items already split 5/7. Screen only: print keeps the
+   label above. The section carries the space between sections, since a grid's margins do not
+   collapse with its children's. */
+@media screen and (min-width: 70em) {
+  main > section:has(> .prose, > .toolbox) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--col-gap);
+    align-items: baseline;
+    margin-top: var(--space-6);
+  }
+  main > section:has(> .prose, > .toolbox) > * { grid-column: 2; }
+  main > section:has(> .prose, > .toolbox) > .sec-h { grid-column: 1; grid-row: 1; margin: 0; }
+  main > section:has(> .prose, > .toolbox) > :last-child { margin-bottom: 0; }
+  .toolbox > div { display: block; }
 }
 
 /* ---------- Print ----------

@@ -17,12 +17,13 @@ Hand-written HTML + one CSS file. No JavaScript, no build step. Direction "H3" (
 
 ## Structure (home)
 header > main (hero, Selected work, About, How I work with AI, Experience, Toolbox, Contact) > footer.
+- Section labels: from 70em, a section whose content is `.prose` or `dl.toolbox` (About, How I work with AI, Toolbox, Contact) sets its `.sec-h` in the hero's left column (5fr), level with the first line of its content, which takes the right column (7fr). Selected work and Experience keep the label above, since their items already split 5/7. Narrower screens and print: label above. Sections stay `--space-6` apart (`tests/browser/home-layout.spec.mjs`).
 - Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, at most two sentences; a `p.meta` key-facts line; `ul.links` with CV, LinkedIn and Email, the same targets as Contact). Two columns from 45em.
 - About: `.prose` paragraphs, the last one the languages line.
-- How I work with AI: the essay's `.pullquote`, word for word (`tests/browser/content.spec.mjs` compares them), then one `.prose` paragraph and a last `.prose` with the link to `/how-i-work`. Under the `.sec-h` the pull-quote drops its top margin and keeps the prose measure.
+- How I work with AI: the essay's `.pullquote`, word for word (`tests/browser/content.spec.mjs` compares them), then one `.prose` paragraph and a last `.prose` with the link to `/how-i-work`. Under the `.sec-h` (beside it from 70em, level with "In one line") the pull-quote drops its top margin and keeps the prose measure.
 - Work item: `<article class="work">` with `.work-text` and an optional `<figure class="shot">`, whose image links to its own full-size PNG (readable on phones, where it renders small). An item with no figure is valid. Until Winnow works, its text says it is not usable yet and that the screenshot is its public home page. In the `h3`, the "· domain" pair is wrapped in `span.site` (nowrap) so the dot never wraps alone. A project's stack is `dl.stack`, one `div` per layer (`dt` label + `dd` items): Backend, Frontend, Data & hosting, Quality, Operations, AI.
 - Job: `<article class="job">`; `.job-head` holds the `h3` (title only) and `p.dates`; content is a `ul` or a `p`. Newest first: Independent product work, then the `p.org` line and the Neocoast roles. A `.org` that follows a `.job` gets its own hairline and space above, so it heads the roles below it.
-- Toolbox: `dl.toolbox`, one `div` per row (`dt` + `dd`). Add or remove rows freely.
+- Toolbox: `dl.toolbox`, one `div` per row (`dt` + `dd`). Add or remove rows freely. From 45em each row is `dt` | `dd`; from 70em the rows stack in the right column.
 - Contact: the CV link is `.cv` (largest, bold). It is a text link, not a button.
 
 ## Structure (essay)
@@ -38,7 +39,7 @@ header > main (hero, Selected work, About, How I work with AI, Experience, Toolb
 
 ## Tokens
 Type: 14 / 17 / 20 / 24 / 32 / 44px on phone; base 18, lead 24, h3 30, pull quote 40, h1 72px from 45em.
-Spacing: 4 / 8 / 12 / 16 / 24 / 40 / 56 / 80px. Measure: 37rem (~68 characters). Breakpoints: 45em; 70em for the essay's contents column.
+Spacing: 4 / 8 / 12 / 16 / 24 / 40 / 56 / 80px. Measure: 37rem (~68 characters). Breakpoints: 45em; 70em for the essay's contents column and the home section labels.
 Light: bg #F6F1EB, surface #ECE0D3, text #1E1915, muted #5C5047, hairline #DDD0C2, accent #A33D1A.
 Dark: bg #15110E, surface #241B15, text #F0E8E0, muted #B9A898, hairline #3A2E25, accent #EE9466.
 Lowest pair: light accent on surface, 4.99:1. Every rendered text pair is checked in both schemes by `tests/browser/contrast.spec.mjs`.
