@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { PAGES } from './helpers.mjs';
 
 // Home page structure that the copy relies on (PR 2: home content).
 const STACK_LABELS = ['Backend', 'Frontend', 'Data & hosting', 'Quality', 'Operations', 'AI'];
@@ -35,6 +36,18 @@ test('the hero links the CV, LinkedIn and email, as Contact does', async ({ page
   expect(hero).toHaveLength(3);
   expect(hero).toEqual(await hrefs('#contact'));
 });
+
+for (const { url } of PAGES) {
+  test(`${url} footer links the CV, LinkedIn and email, as the hero does, at footer size`, async ({ page }) => {
+    const hero = await page.locator('.hero-body .links a').evaluateAll(
+      (links) => links.map((a) => a.getAttribute('href')));
+    await page.goto(url);
+    const footer = await page.locator('.site-footer .links a').evaluateAll(
+      (links) => links.map((a) => a.getAttribute('href')));
+    expect(footer).toEqual(hero);
+    await expect(page.locator('.site-footer .cv')).toHaveCount(0);
+  });
+}
 
 test('the How I work with AI section links the essay', async ({ page }) => {
   const ai = page.getByRole('region', { name: 'How I work with AI' });
