@@ -339,7 +339,8 @@ class CopyEditsTest(unittest.TestCase):
 
     def test_linkedin_link_is_the_owners_profile(self):
         hrefs = [a["href"] for tag, a, _ in self.tags if tag == "a" and "linkedin.com" in a.get("href", "")]
-        self.assertEqual(["https://www.linkedin.com/in/nicolas-luraschi-pereira"], hrefs)
+        # Linked from the hero and from Contact; every one is the owner's profile.
+        self.assertEqual({"https://www.linkedin.com/in/nicolas-luraschi-pereira"}, set(hrefs))
 
     def test_marginalia_alt_describes_the_library_view(self):
         alts = [a["alt"] for tag, a, _ in self.tags if tag == "img" and a.get("src") == "/img/marginalia.png"]
