@@ -61,6 +61,16 @@ test('a printed external URL wraps instead of running past a narrow page', async
   expect(await horizontalOverflow(page)).toEqual([]);
 });
 
+test('printed on a wide page, every section label stays above its content', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.emulateMedia({ media: 'print' });
+  const misplaced = await page.locator('main .sec-h').evaluateAll((labels) => labels
+    .filter((label) => label.getBoundingClientRect().bottom > label.nextElementSibling.getBoundingClientRect().top)
+    .map((label) => label.textContent));
+  expect(misplaced).toEqual([]);
+});
+
 test('on screen the external-link marker stays an arrow', async ({ page }) => {
   await page.goto('/');
   const after = await page.locator('a[href^="https:"]').first().evaluate((a) => getComputedStyle(a, '::after').content);
