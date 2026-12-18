@@ -195,6 +195,7 @@ a[href^="https:"]::after {
   font-size: var(--text-sm);
 }
 .site-footer p { margin: 0; }
+.site-footer .links { margin: 0; }
 
 /* ---------- Headings ---------- */
 h1 {
