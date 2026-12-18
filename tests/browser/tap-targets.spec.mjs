@@ -10,6 +10,16 @@ for (const { url } of PAGES) {
   });
 }
 
+// The stack summaries are in tapTargetFailures too; 44px holds only while each fits one line.
+test('each stack summary is one line, 44px tall, at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const heights = await page.locator('.stack-more summary').evaluateAll((els) =>
+    els.map((el) => Math.round(el.getBoundingClientRect().height)));
+  expect(heights).toEqual([44, 44, 44]);
+});
+
 test('a header link under 44px is named', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(fixtureUrl('tap-short-link.html'));

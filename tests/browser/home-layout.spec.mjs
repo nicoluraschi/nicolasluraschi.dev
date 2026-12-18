@@ -89,6 +89,20 @@ for (const width of [1120, 1280]) {
   });
 }
 
+for (const width of [768, 1280]) {
+  test(`at ${width}px each screenshot stays level with its text, stack disclosures closed or open`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const offsets = () => page.locator('.work').evaluateAll((items) => items.map((item) =>
+      item.querySelector('.shot').getBoundingClientRect().top - item.querySelector('.work-text').getBoundingClientRect().top));
+    const summaries = page.locator('.stack-more summary');
+    await expect(summaries).toHaveCount(3);
+    expect(await offsets()).toEqual([0, 0, 0]);
+    for (const summary of await summaries.all()) await summary.click();
+    expect(await offsets()).toEqual([0, 0, 0]);
+  });
+}
+
 test('at 1280px Selected work and Experience keep the label above the first item', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
