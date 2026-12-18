@@ -51,7 +51,7 @@
       <section id="tools">
         <h2>The tools</h2>
         <ul>
-          <li><strong>Claude Code</strong> (Anthropic) is the main agent. Smaller, cheaper models handle search and lookups, and implement high-risk work from the plan I approved.</li>
+          <li><strong>Claude Code</strong> (Anthropic) is the main agent. Smaller models handle search and lookups.</li>
           <li><strong>Codex CLI</strong> (OpenAI) is the second opinion: a different provider, read-only, and used only where that's allowed.</li>
           <li><strong>Zed</strong> is where I read and review the code.</li>
           <li><strong>GitHub</strong> holds every change as a small pull request.</li>
@@ -156,7 +156,7 @@
         <p>None of this is fixed. AI tools change month to month, so I treat the setup like code: versioned, changed in small reviewed steps, each with a reason. The reasons come from what my own sessions show, from periodic audits of the setup itself, and from practices other developers have tested, which I adopt only when they prove useful here.</p>
         <p>Every review step logs what it found and how much of it I accepted, and a bug found after merge is traced back to the pull request it came from, so a check is judged by what gets past it too. Usage audits read real sessions to show what each step costs in tokens and time. Together they show which checks pay for themselves, and the process changes when one doesn't.</p>
         <p>The numbers also stop bad changes. A proposed rule for skipping Codex's review was dropped when a test against past reviews showed it would have skipped one that found blocking problems. The same logs retired the AI reviews of finished code for data and performance: none of their findings had been accepted, so deterministic checks replaced them.</p>
-        <p>The setup also helps me learn. For stacks I'm currently learning, like TypeScript and Node.js, each plan lists the concepts the work will use, each pull request adds them to a backlog, and a weekly study session I run myself works through it. After a high-risk merge, it also offers a walk through what changed.</p>
+        <p>The setup also helps me learn. For stacks I'm currently learning, like TypeScript and Node.js, each plan lists the concepts the work will use, each pull request adds them to a backlog, and a weekly study session I run myself works through it.</p>
       </section>
 
       <section id="team">
