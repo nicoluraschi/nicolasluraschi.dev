@@ -342,10 +342,18 @@ class CopyEditsTest(unittest.TestCase):
         # Linked from the hero and from Contact; every one is the owner's profile.
         self.assertEqual({"https://www.linkedin.com/in/nicolas-luraschi-pereira"}, set(hrefs))
 
-    def test_marginalia_alt_describes_the_library_view(self):
+    def test_marginalia_alt_describes_the_book_page(self):
         alts = [a["alt"] for tag, a, _ in self.tags if tag == "img" and a.get("src") == "/img/marginalia.png"]
         self.assertEqual(
-            ["Marginalia: a reading library with the book in progress and shelves by status"], alts)
+            ["Marginalia: a book’s page with its cover, why it was chosen, reading progress and a saved passage"],
+            alts)
+
+    def test_winnow_alt_describes_a_scored_item(self):
+        alts = [a["alt"] for tag, a, _ in self.tags if tag == "img" and a.get("src") == "/img/winnow.png"]
+        self.assertEqual(
+            ["Winnow’s public home page: a sample item scored 92 for relevance, with its reading time "
+             "and why it is in the briefing"],
+            alts)
 
 
 class ContrastTest(unittest.TestCase):

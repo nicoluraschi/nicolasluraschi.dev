@@ -117,7 +117,7 @@ test('selected work runs Marginalia, RunHub, then Winnow', async ({ page }) => {
 test('Winnow links its home page and screenshot, and says it is not usable yet', async ({ page }) => {
   const winnow = projects(page).filter({ has: page.locator('h3', { hasText: 'Winnow' }) });
   await expect(winnow.locator('h3 .tag')).toHaveText('in progress');
-  await expect(winnow).toContainText('Not usable yet; the screenshot is its public home page');
+  await expect(winnow).toContainText('Not usable yet; the screenshot is from its public home page');
   await expect(winnow.locator('h3 + p.site a')).toHaveAttribute('href', 'https://winnow.page');
   await expect(winnow.locator('figure.shot a')).toHaveAttribute('href', '/img/winnow.png');
 });
