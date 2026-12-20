@@ -154,7 +154,21 @@ test('process by risk is a table of lanes against steps', async ({ page }) => {
   expect(lanes.map((l) => l.trim().split(/\s/)[0])).toEqual(['Trivial', 'Light', 'High-risk']);
   const steps = await table.locator('tbody th[scope="row"]').allTextContents();
   expect(steps.map((s) => s.trim())).toEqual(['Plan', 'Tests', 'Review', 'Second provider', 'Security']);
-  await expect(table.locator('tbody tr td')).toHaveCount(15);
+  // Tests come first in every lane, so that row is one cell across the three lanes.
+  await expect(table.locator('tbody tr td')).toHaveCount(13);
+  const tests = table.locator('tbody tr').nth(1).locator('td');
+  await expect(tests).toHaveCount(1);
+  await expect(tests).toHaveAttribute('colspan', '3');
+  await expect(tests).toHaveText('Tests first');
+});
+
+test('at 1280px the high-risk column is wider than the other two lanes', async ({ page }) => {
+  await open(page, 1280);
+  const [trivial, light, high] = await page.locator('table.risk thead th[scope="col"]').evaluateAll(
+    (els) => els.map((el) => el.getBoundingClientRect().width),
+  );
+  expect(high).toBeGreaterThan(trivial);
+  expect(high).toBeGreaterThan(light);
 });
 
 for (const width of [320, 360]) {
@@ -167,12 +181,13 @@ for (const width of [320, 360]) {
         label: getComputedStyle(el, '::before').content,
       }));
     });
-    expect(cells).toHaveLength(15);
-    const lanes = ['Trivial', 'Light', 'High-risk'];
+    expect(cells).toHaveLength(13);
+    // Plan, Tests (one cell for every lane), Review, Second provider, Security.
+    const lanes = ['Trivial', 'Light', 'High-risk', 'All lanes', 'Trivial', 'Light', 'High-risk', 'Trivial', 'Light', 'High-risk', 'Trivial', 'Light', 'High-risk'];
     cells.forEach((cell, i) => {
       // A cell spans its card (minus padding), not a quarter of the table.
       expect(cell.share).toBeGreaterThan(0.75);
-      expect(cell.label).toContain(lanes[i % 3]);
+      expect(cell.label).toContain(lanes[i]);
     });
     // The caption spans the stacked cards instead of a one-word-per-line column.
     const caption = await box(page.locator('table.risk caption'));
@@ -300,6 +315,14 @@ test('guardrails and the improvement loop are described', async ({ page }) => {
   await expect(improves).not.toContainText('five most important');
   await expect(improves).not.toContainText('worth acting on');
   await expect(improves).toContainText('weekly study session');
+});
+
+test('the two outcomes in the improvement loop are bold, so a scan finds them', async ({ page }) => {
+  await open(page, 1280);
+  await expect(page.locator('#improves strong')).toHaveText([
+    "A proposed rule for skipping Codex's review was dropped",
+    'The same logs retired the AI reviews of finished code',
+  ]);
 });
 
 test('headings run h1, then h2, with no level skipped', async ({ page }) => {

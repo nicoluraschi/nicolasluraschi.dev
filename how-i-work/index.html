@@ -106,7 +106,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">Plan</th><td data-lane="Trivial">Short plan, my "go"</td><td data-lane="Light">Plan with its test cases, my "go"</td><td data-lane="High-risk">Written spec, then a plan, my "go"</td></tr>
-            <tr><th scope="row">Tests</th><td data-lane="Trivial">Tests first</td><td data-lane="Light">Tests first</td><td data-lane="High-risk">Tests first</td></tr>
+            <tr><th scope="row">Tests</th><td colspan="3" data-lane="All lanes">Tests first</td></tr>
             <tr><th scope="row">Review</th><td data-lane="Trivial">Suite, coverage, the repo's checks and a scope check</td><td data-lane="Light">The same, plus an automated code review</td><td data-lane="High-risk">The same checks, a deeper automated code review; on sensitive changes, a multi-agent review I launch</td></tr>
             <tr><th scope="row">Second provider</th><td data-lane="Trivial">No</td><td data-lane="Light">No</td><td data-lane="High-risk">Where allowed, Codex critiques the spec and the plan, and the final diff on sensitive changes</td></tr>
             <tr><th scope="row">Security</th><td data-lane="Trivial">Code audit if it touches a sensitive path</td><td data-lane="Light">Risk triage and a code audit</td><td data-lane="High-risk">Threat model, design review and code audit</td></tr>
@@ -157,7 +157,7 @@
         <h2>A setup that keeps changing</h2>
         <p>None of this is fixed. AI tools change month to month, so I treat the setup like code: versioned, changed in small reviewed steps, each with a reason. The reasons come from what my own sessions show, from periodic audits of the setup itself, and from practices other developers have tested, which I adopt only when they prove useful here.</p>
         <p>Every review step logs what it found and how much of it I accepted, and a bug found after merge is traced back to the pull request it came from, so a check is judged by what gets past it too. Usage audits read real sessions to show what each step costs in tokens and time. Together they show which checks pay for themselves, and the process changes when one doesn't.</p>
-        <p>The numbers also stop bad changes. A proposed rule for skipping Codex's review was dropped when a test against past reviews showed it would have skipped one that found blocking problems. The same logs retired the AI reviews of finished code for data and performance: none of their findings had been accepted, so deterministic checks replaced them.</p>
+        <p>The numbers also stop bad changes. <strong>A proposed rule for skipping Codex's review was dropped</strong> when a test against past reviews showed it would have skipped one that found blocking problems. <strong>The same logs retired the AI reviews of finished code</strong> for data and performance: none of their findings had been accepted, so deterministic checks replaced them.</p>
         <p>The setup also helps me learn. For stacks I'm currently learning, like TypeScript and Node.js, each plan lists the concepts the work will use, each pull request adds them to a backlog, and a weekly study session I run myself works through it.</p>
       </section>
 
