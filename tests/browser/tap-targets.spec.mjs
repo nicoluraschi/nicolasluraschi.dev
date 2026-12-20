@@ -17,7 +17,7 @@ test('each stack summary is one line, 44px tall, at 320px', async ({ page }) => 
   await page.evaluate(() => document.fonts.ready);
   const heights = await page.locator('.stack-more summary').evaluateAll((els) =>
     els.map((el) => Math.round(el.getBoundingClientRect().height)));
-  expect(heights).toEqual([44, 44, 44]);
+  expect(heights).toEqual([44, 44, 44, 44]);
 });
 
 test('a header link under 44px is named', async ({ page }) => {

@@ -63,10 +63,10 @@ test('a closed stack disclosure prints its rows, without its summary', async ({ 
     rows: document.querySelectorAll('.stack-more dd').length,
     summaries: [...document.querySelectorAll('.stack-more summary')].map((s) => getComputedStyle(s).display),
   }));
-  expect(result.closed).toBe(3);
+  expect(result.closed).toBe(4);
   expect(result.rows).toBeGreaterThan(0);
   expect(result.hiddenRows).toBe(0);
-  expect(result.summaries).toEqual(['none', 'none', 'none']);
+  expect(result.summaries).toEqual(['none', 'none', 'none', 'none']);
 });
 
 test('a printed external URL wraps instead of running past a narrow page', async ({ page }) => {

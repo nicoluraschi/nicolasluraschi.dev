@@ -109,7 +109,29 @@
       <figure class="shot"><a href="/img/winnow.png"><img src="/img/winnow.png" width="1280" height="800" loading="lazy" alt="Winnow’s public home page: a sample item scored 92 for relevance, with its reading time and why it is in the briefing"></a></figure>
     </article>
 
-    <p class="note">All three are designed and owned by me and built with AI agents. Code is private; happy to walk you through it.</p>
+    <article class="work">
+      <div class="work-text">
+        <h3>Levity <span class="tag">in progress</span></h3>
+        <p class="site"><a href="https://levitynotes.com" rel="noopener">levitynotes.com</a></p>
+        <p>A note is only useful if you see it at the right moment. Levity is a notes app designed so the note does the remembering: write “pay the rent before Friday” and it shows up a few days before; a grocery list you open every Saturday starts appearing on Saturdays; a new idea joins the note it belongs to. No folders and nothing to set up: Levity shows what it assumed on the note, and one tap changes it. AI runs only when you ask. In early development; not usable yet, and the screenshot is from its public home page.</p>
+        <dl class="stack">
+          <div><dt>Backend</dt><dd>Node.js (Fastify) · Zod · OpenAPI · Drizzle · pg-boss · Better Auth with passkeys</dd></div>
+          <div><dt>Frontend</dt><dd>Next.js · TypeScript · Tailwind CSS · next-intl · Tiptap · TanStack Query · Serwist (offline)</dd></div>
+          <div><dt>AI</dt><dd>Claude Haiku with Zod-validated output · Vercel AI SDK</dd></div>
+        </dl>
+        <details class="stack-more">
+          <summary>Hosting and quality</summary>
+          <dl class="stack">
+            <div><dt>Data &amp; hosting</dt><dd>PostgreSQL · Vercel</dd></div>
+            <div><dt>Quality</dt><dd>Vitest · Playwright with axe · Testcontainers · Biome · Semgrep · gitleaks · dependency audits</dd></div>
+          </dl>
+        </details>
+        <p class="note">Planned stack; only the web app runs today.</p>
+      </div>
+      <figure class="shot"><a href="/img/levity.png"><img src="/img/levity.png" width="1280" height="800" loading="lazy" alt="Levity’s public home page: the app on desktop and phone, with notes sorted by theme and a list of notes"></a></figure>
+    </article>
+
+    <p class="note">All four are designed and owned by me and built with AI agents. Code is private; happy to walk you through it.</p>
   </section>
 
   <section aria-labelledby="about-h">
@@ -134,7 +156,7 @@
         <h3>Independent product work</h3>
         <p class="dates">2026 – present</p>
       </div>
-      <p>I design and run two production apps built with AI agents, RunHub and Marginalia. A third, Winnow, is in early development in TypeScript.</p>
+      <p>I design and run two production apps built with AI agents, RunHub and Marginalia. Two more, Winnow and Levity, are in early development in TypeScript.</p>
     </article>
 
     <p class="org"><strong>Neocoast</strong> <span>· Montevideo software consultancy serving mainly US clients · 2017 – 2026</span></p>
