@@ -123,6 +123,7 @@
       <section id="guardrails">
         <h2>Guardrails</h2>
         <p>Much of the know-how is packaged as <em>skills</em>: instructions the agent loads for a specific job, like a security audit, a UI review or test-driven development.</p>
+        <h3>Rules enforced by hooks</h3>
         <p>Agents follow written instructions most of the time, but not always. So the rules that matter are enforced by <em>hooks</em>, small scripts that stop the agent when it breaks one:</p>
         <figure class="guards diagram">
           <figcaption>What the hooks stop</figcaption>
@@ -132,6 +133,7 @@
             <li>A commit, push or pull request while a security audit is still owed.</li>
           </ul>
         </figure>
+        <h3>Checks triggered by the change</h3>
         <p>Some checks are triggered by what the change is, not by anyone remembering to ask:</p>
         <ul>
           <li><strong>A security audit in a clean context.</strong> It sees the change and its plan, never the conversation that produced them, so it judges the code, not the reasoning behind it. A critical finding blocks the work by default.</li>
@@ -139,7 +141,7 @@
           <li><strong>Observability.</strong> A new endpoint, background job or integration gets its logging and error tracking written with it.</li>
         </ul>
         <p>Finished code also goes through deterministic tools, not only AI opinions. Each repository is set up to declare a check for each area a change can break, such as security, accessibility or performance, and every change runs the checks for the areas it touches. An area with no check is reported as a gap, not passed over.</p>
-        <p>When in doubt, the agent stops and asks.</p>
+        <p><strong>When in doubt, the agent stops and asks.</strong></p>
       </section>
 
       <section id="tools">

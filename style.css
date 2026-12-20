@@ -64,7 +64,7 @@
   /* Type scale (rem). The base and display steps grow at the breakpoint. */
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
-  --text-lg: 1.25rem;   /* lead paragraph, org line, job titles */
+  --text-lg: 1.25rem;   /* lead paragraph, org line, job titles, essay h3 */
   --text-xl: 1.5rem;    /* project titles, essay h2 */
   --text-2xl: 2rem;     /* pull quote */
   --text-3xl: 2.75rem;  /* h1 */
@@ -370,6 +370,7 @@ h3 {
 .essay .toc li { margin: 0; padding: 0; }
 .toc a { display: block; padding-block: var(--space-1); }
 .essay h2 { margin: var(--space-7) 0 var(--space-4); font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.015em; }
+.essay h3 { margin: var(--space-5) 0 var(--space-3); font-size: var(--text-lg); } /* subsections: a step below the h2 */
 .essay .lead { font-size: var(--text-lg); }
 .essay ul, .essay ol { padding-left: 1.4rem; }
 .essay li { margin-bottom: var(--space-3); padding-left: 0.25rem; }
