@@ -348,11 +348,11 @@ class CopyEditsTest(unittest.TestCase):
             ["Marginalia: a book’s page with its cover, why it was chosen, reading progress and a saved passage"],
             alts)
 
-    def test_winnow_alt_describes_a_scored_item(self):
+    def test_winnow_alt_describes_the_scored_items(self):
         alts = [a["alt"] for tag, a, _ in self.tags if tag == "img" and a.get("src") == "/img/winnow.png"]
         self.assertEqual(
-            ["Winnow’s public home page: a sample item scored 92 for relevance, with its reading time "
-             "and why it is in the briefing"],
+            ["Winnow’s public home page: three sample items scored 92, 86 and 74, and the 92 item "
+             "opened to show its 6 min reading time and why it is in the briefing"],
             alts)
 
 
