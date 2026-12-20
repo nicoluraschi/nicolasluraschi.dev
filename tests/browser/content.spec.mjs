@@ -31,7 +31,7 @@ test('the hero body has one muted key-facts line under the lead', async ({ page 
 
 test('the key-facts line names the work, not a stack or availability', async ({ page }) => {
   await expect(page.locator('.hero-body p.meta')).toHaveText(
-    'Backend and product engineering · Tech leadership · AI-first delivery');
+    'Backend and product engineering · Tech leadership · Building with AI');
 });
 
 for (const width of [320, 768, 1280]) {
@@ -45,8 +45,13 @@ for (const width of [320, 768, 1280]) {
   });
 }
 
-test('the lead says the code was written by hand before going AI-first', async ({ page }) => {
-  await expect(page.locator('.hero-body p.lead')).toContainText('after years of writing code by hand');
+test('the lead names production backend work and who owns what, without "AI-first"', async ({ page }) => {
+  const lead = page.locator('.hero-body p.lead');
+  await expect(lead).toContainText('products already in production');
+  // Present tense: the nine years describe who the owner is, not a closed chapter.
+  await expect(lead).toContainText('nine years so far');
+  await expect(lead).toContainText('I own the plan, the trade-offs and what gets merged');
+  await expect(lead).not.toContainText('AI-first');
 });
 
 test('availability is said once, in Contact, as an invitation', async ({ page }) => {
@@ -59,6 +64,7 @@ test('the home descriptions name no stack', async ({ page }) => {
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
     const content = await page.locator(selector).getAttribute('content');
     expect(content).not.toMatch(/Rails|PostgreSQL/);
+    expect(content).not.toContain('AI-first');
   }
 });
 
@@ -262,19 +268,41 @@ test('the employer and job titles appear only in Experience', async ({ page }) =
 test('an About section carries the languages line, without a certificate level', async ({ page }) => {
   const about = page.getByRole('region', { name: 'About' });
   await expect(about).toContainText(
-    'Spanish (native), English (professional working proficiency; nine years working daily with US teams)');
+    'Spanish (native), English (professional working proficiency, used daily with US teams)');
   await expect(about).not.toContainText(/\bB2\b/);
 });
 
-test('About says the return to hands-on work was a choice', async ({ page }) => {
-  await expect(page.getByRole('region', { name: 'About' })).toContainText(
-    'In 2026 I went back to hands-on engineering, bringing that leadership perspective with me.');
+test('About frames leadership as added to hands-on work, not a detour from it', async ({ page }) => {
+  const about = page.getByRole('region', { name: 'About' });
+  await expect(about).toContainText('while staying hands-on');
+  await expect(about).toContainText('between roles');
+  await expect(about).not.toContainText('went back');
 });
 
-test('Head of Technology names the month on a platform outside the stack, without its languages', async ({ page }) => {
+test('no page says the owner went back to engineering', async ({ page }) => {
+  for (const { url } of PAGES) {
+    await page.goto(url);
+    await expect(page.locator('main')).not.toContainText(/went back|returned to/);
+  }
+});
+
+test('Head of Technology opens with hands-on work and gives no headcounts', async ({ page }) => {
   const role = page.locator('.job').filter({ has: page.locator('h3', { hasText: 'Head of Technology' }) });
-  await expect(role).toContainText('a month covering a microservices platform outside my stack');
-  await expect(role).not.toContainText(/Java|Node\.js/);
+  await expect(role.locator('li').first()).toHaveText(/^Stayed hands-on/);
+  for (const item of await role.locator('li').allTextContents()) {
+    expect(item).not.toMatch(/\b(three|ten|\d+)\b.*\b(leads|projects|people)\b/);
+  }
+});
+
+test('the AI section names the month on a platform outside the stack, without its languages', async ({ page }) => {
+  const ai = page.getByRole('region', { name: 'How I work with AI' });
+  await expect(ai).toContainText('a month covering a microservices platform outside my usual stack');
+  await expect(ai).not.toContainText(/Java|Node\.js/);
+});
+
+test('independent product work names TypeScript and Node.js as being learned', async ({ page }) => {
+  const role = page.locator('.job').filter({ has: page.locator('h3', { hasText: 'Independent product work' }) });
+  await expect(role).toContainText("TypeScript and Node.js, which I'm currently learning");
 });
 
 test('the essay drops the misreadable lines about cheaper models and walkthroughs', async ({ page }) => {
