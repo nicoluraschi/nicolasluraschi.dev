@@ -27,9 +27,9 @@ for (const scheme of SCHEMES) {
     await page.goto('/');
     await assertScheme(page, scheme);
     const summaries = page.locator('.stack-more summary');
-    await expect(summaries).toHaveCount(3);
+    await expect(summaries).toHaveCount(4);
     for (const summary of await summaries.all()) await summary.click();
-    await expect(page.locator('details.stack-more[open]')).toHaveCount(3);
+    await expect(page.locator('details.stack-more[open]')).toHaveCount(4);
     expect(await violationIds(page)).toEqual([]);
   });
 }

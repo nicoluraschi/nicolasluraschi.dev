@@ -36,7 +36,7 @@ for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     const projects = page.locator('.work');
-    await expect(projects).toHaveCount(3);
+    await expect(projects).toHaveCount(4);
     for (const project of await projects.all()) {
       await expect(project.locator('h3 a')).toHaveCount(0);
       const site = project.locator('h3 + p.site');
@@ -100,10 +100,10 @@ for (const width of [768, 1280]) {
     const offsets = () => page.locator('.work').evaluateAll((items) => items.map((item) =>
       item.querySelector('.shot').getBoundingClientRect().top - item.querySelector('.work-text').getBoundingClientRect().top));
     const summaries = page.locator('.stack-more summary');
-    await expect(summaries).toHaveCount(3);
-    expect(await offsets()).toEqual([0, 0, 0]);
+    await expect(summaries).toHaveCount(4);
+    expect(await offsets()).toEqual([0, 0, 0, 0]);
     for (const summary of await summaries.all()) await summary.click();
-    expect(await offsets()).toEqual([0, 0, 0]);
+    expect(await offsets()).toEqual([0, 0, 0, 0]);
   });
 }
 

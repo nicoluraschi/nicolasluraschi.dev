@@ -109,9 +109,28 @@ test('at 1280px the home pull quote keeps the measure of the prose under it', as
   expect(quote).toBe(prose);
 });
 
-test('selected work runs Marginalia, RunHub, then Winnow', async ({ page }) => {
+test('selected work runs Marginalia, RunHub, Winnow, then Levity', async ({ page }) => {
   const titles = await projects(page).locator('h3').allTextContents();
-  expect(titles.map((title) => title.trim().split(/\s/)[0])).toEqual(['Marginalia', 'RunHub', 'Winnow']);
+  expect(titles.map((title) => title.trim().split(/\s/)[0])).toEqual(['Marginalia', 'RunHub', 'Winnow', 'Levity']);
+});
+
+test('Levity links its home page and screenshot, and says it is not usable yet', async ({ page }) => {
+  const levity = projects(page).filter({ has: page.locator('h3', { hasText: 'Levity' }) });
+  await expect(levity.locator('h3 .tag')).toHaveText('in progress');
+  await expect(levity).toContainText('not usable yet, and the screenshot is from its public home page');
+  await expect(levity.locator('h3 + p.site a')).toHaveAttribute('href', 'https://levitynotes.com');
+  await expect(levity.locator('figure.shot a')).toHaveAttribute('href', '/img/levity.png');
+});
+
+test('Levity lists its full stack and says it is the planned one', async ({ page }) => {
+  const levity = projects(page).filter({ has: page.locator('h3', { hasText: 'Levity' }) });
+  const shown = (await levity.locator('.work-text > dl.stack dt').allTextContents()).map((l) => l.trim());
+  expect(shown).toEqual(['Backend', 'Frontend', 'AI']);
+  await expect(levity.locator('.work-text > p.note')).toHaveText('Planned stack; only the web app runs today.');
+});
+
+test('the note under selected work counts all four projects', async ({ page }) => {
+  await expect(page.locator('#work-h ~ p.note')).toContainText('All four are designed and owned by me');
 });
 
 test('Winnow links its home page and screenshot, and says it is not usable yet', async ({ page }) => {
@@ -128,7 +147,7 @@ test('Marginalia is tagged limited sign-up', async ({ page }) => {
 });
 
 test('each project has a labelled stack with known labels', async ({ page }) => {
-  await expect(projects(page)).toHaveCount(3);
+  await expect(projects(page)).toHaveCount(4);
   for (const project of await projects(page).all()) {
     const labels = await project.locator('dl.stack dt').allTextContents();
     expect(labels.length).toBeGreaterThan(0);
@@ -143,6 +162,7 @@ const SUMMARIES = {
   Marginalia: 'Hosting, quality and operations',
   RunHub: 'Hosting, quality and operations',
   Winnow: 'Hosting and quality',
+  Levity: 'Hosting and quality',
 };
 const projectName = async (project) => (await project.locator('h3').textContent()).trim().split(' ')[0];
 const inOrder = (labels, order) => expect(labels).toEqual(order.filter((label) => labels.includes(label)));
