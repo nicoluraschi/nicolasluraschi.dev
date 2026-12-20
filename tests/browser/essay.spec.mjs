@@ -340,6 +340,25 @@ test('the two outcomes in the improvement loop are bold, so a scan finds them', 
   ]);
 });
 
+// Guardrails splits into two subsections; their h3 sit a step below the essay's h2.
+for (const width of [375, 1280]) {
+  test(`at ${width}px the guardrails subheads are two h3, smaller than the h2`, async ({ page }) => {
+    await open(page, width);
+    const guardrails = page.locator('#guardrails');
+    const subheads = guardrails.locator(':scope > h3');
+    await expect(subheads).toHaveText(['Rules enforced by hooks', 'Checks triggered by the change']);
+    const size = (locator) => locator.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const h2 = await size(guardrails.locator(':scope > h2'));
+    for (const h3 of await subheads.all()) expect(await size(h3)).toBeLessThan(h2);
+  });
+}
+
+test('the guardrails section ends on its closing line, in bold', async ({ page }) => {
+  await open(page, 1280);
+  await expect(page.locator('#guardrails > p:last-of-type > strong'))
+    .toHaveText('When in doubt, the agent stops and asks.');
+});
+
 test('headings run h1, then h2, with no level skipped', async ({ page }) => {
   await open(page, 1280);
   const levels = await page.locator('h1, h2, h3, h4, h5, h6').evaluateAll(
