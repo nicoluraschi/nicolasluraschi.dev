@@ -48,6 +48,8 @@ for (const width of [320, 768, 1280]) {
 test('the lead names production backend work and who owns what, without "AI-first"', async ({ page }) => {
   const lead = page.locator('.hero-body p.lead');
   await expect(lead).toContainText('products already in production');
+  // Present tense: the nine years describe who the owner is, not a closed chapter.
+  await expect(lead).toContainText('nine years so far');
   await expect(lead).toContainText('I own the plan, the trade-offs and what gets merged');
   await expect(lead).not.toContainText('AI-first');
 });
@@ -273,6 +275,7 @@ test('an About section carries the languages line, without a certificate level',
 test('About frames leadership as added to hands-on work, not a detour from it', async ({ page }) => {
   const about = page.getByRole('region', { name: 'About' });
   await expect(about).toContainText('while staying hands-on');
+  await expect(about).toContainText('between roles');
   await expect(about).not.toContainText('went back');
 });
 
