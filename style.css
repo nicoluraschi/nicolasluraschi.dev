@@ -349,13 +349,23 @@ h3 {
 .essay-head .meta { margin-bottom: var(--space-4); }
 
 .toc { margin-bottom: var(--space-6); font-size: var(--text-sm); line-height: 1.4; }
-.toc-h {
-  margin-bottom: var(--space-2);
+/* Below 70em the contents are a native disclosure, closed, so the body starts close under the
+   pull quote. The summary's line-height makes the 44px tap target, as on the stack disclosure. */
+.toc-h,
+.toc::before {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
+.toc summary {
+  display: list-item;
+  list-style-type: disclosure-closed;
+  min-height: 2.75rem;
+  line-height: 2.75rem;
+  cursor: pointer;
+}
+.toc details[open] > summary { list-style-type: disclosure-open; }
 .essay .toc ol { margin: 0; padding: 0; list-style: none; }
 .essay .toc li { margin: 0; padding: 0; }
 .toc a { display: block; padding-block: var(--space-1); }
@@ -419,6 +429,12 @@ h3 {
   font-size: 0.8125rem;
   line-height: 1.6;
   font-weight: 700;
+}
+/* The list repeats the cards' chips for phones, where the cards are hidden (below). */
+.flow + ol .chip { display: none; }
+@media screen and (max-width: 44.99em) {
+  .flow { display: none; }
+  .flow + ol .chip { display: block; width: fit-content; }
 }
 
 /* Diagrams share one card look: --surface, a hairline, 4px corners. */
@@ -540,6 +556,18 @@ h3 {
     position: sticky;
     top: var(--space-5);
     margin-bottom: 0;
+  }
+  /* The contents column is always open: the summary gives way to a plain label (empty text
+     alternative: the nav is already named). A browser without ::details-content keeps the summary. */
+  @supports selector(::details-content) {
+    .toc summary { display: none; }
+    .toc details::details-content { display: block; content-visibility: visible; }
+    .toc::before {
+      content: "Contents";
+      content: "Contents" / "";
+      display: block;
+      margin-bottom: var(--space-2);
+    }
   }
 }
 

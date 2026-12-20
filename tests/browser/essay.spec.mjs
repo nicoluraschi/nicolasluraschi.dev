@@ -72,6 +72,47 @@ for (const width of [320, 360]) {
   });
 }
 
+// Phones: the contents fold into a closed disclosure, so the body starts close under the pull quote.
+test('at 375px the contents are a closed disclosure that opens on tap', async ({ page }) => {
+  await open(page, 375);
+  const summary = toc(page).locator('summary');
+  await expect(summary).toHaveText('Contents');
+  await expect(toc(page).getByRole('link').first()).toBeHidden();
+  // The open list took about 250px; closed, the contents are one 44px tap target.
+  const nav = await box(toc(page));
+  expect(nav.bottom - nav.top).toBeLessThanOrEqual(80);
+  expect((await box(summary)).bottom - (await box(summary)).top).toBeGreaterThanOrEqual(44);
+  await summary.click();
+  await expect(toc(page).getByRole('link')).toHaveCount(8);
+  for (const link of await toc(page).getByRole('link').all()) await expect(link).toBeVisible();
+});
+
+test('at 1280px the contents are open, with no disclosure summary shown', async ({ page }) => {
+  await open(page, 1280);
+  await expect(toc(page).locator('summary')).toBeHidden();
+  // The column keeps its visible "Contents" label.
+  expect(await toc(page).evaluate((el) => getComputedStyle(el, '::before').content)).toContain('Contents');
+  for (const link of await toc(page).getByRole('link').all()) await expect(link).toBeVisible();
+});
+
+// Phones: the step cards repeat the list under them, so only the list shows, carrying the chips.
+const listChips = (page) => page.locator('#flow ol:not(.flow) .chip');
+const CHIPS = ['My call', 'Codex, on risky work', 'My call to merge'];
+
+test('at 375px the flow shows the numbered list only, with the decision chips', async ({ page }) => {
+  await open(page, 375);
+  await expect(page.locator('ol.flow')).toBeHidden();
+  await expect(listChips(page)).toHaveText(CHIPS);
+  for (const chip of await listChips(page).all()) await expect(chip).toBeVisible();
+});
+
+test('at 1280px the flow shows the cards, and the list carries no chips', async ({ page }) => {
+  await open(page, 1280);
+  await expect(page.locator('ol.flow')).toBeVisible();
+  await expect(listChips(page)).toHaveCount(3);
+  for (const chip of await listChips(page).all()) await expect(chip).toBeHidden();
+});
+
 test('contents links name the sections in order and reach them', async ({ page }) => {
   await open(page, 1280);
   const links = toc(page).getByRole('link');

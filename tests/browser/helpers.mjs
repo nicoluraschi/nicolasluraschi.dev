@@ -223,7 +223,8 @@ export async function contrastFailures(page) {
 const FOCUSABLE = 'a[href], summary, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export async function focusFailures(page) {
-  const count = await page.locator(FOCUSABLE).count();
+  // Only rendered elements take focus: a summary hidden by the layout is not a tab stop.
+  const count = await page.locator(FOCUSABLE).filter({ visible: true }).count();
   const failures = [];
   for (let step = 1; step <= count; step++) {
     await page.keyboard.press('Tab');

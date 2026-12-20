@@ -34,7 +34,8 @@
     </header>
 
     <nav class="toc" aria-label="Contents">
-      <p class="toc-h">Contents</p>
+      <details>
+      <summary class="toc-h">Contents</summary>
       <ol>
         <li><a href="#tools">The tools</a></li>
         <li><a href="#who">Who does what</a></li>
@@ -45,6 +46,7 @@
         <li><a href="#improves">A setup that keeps changing</a></li>
         <li><a href="#team">What this means for a team</a></li>
       </ol>
+      </details>
     </nav>
 
     <div class="essay-body">
@@ -81,11 +83,11 @@
         </ol>
         <ol>
           <li><strong>Classify the change.</strong> A one-line fix, a routine feature and a sensitive change each get a different amount of process, and the agent says which it is before planning.</li>
-          <li><strong>Plan, then wait for my "go".</strong> The plan states what's in, what's out, how we'll know it works, and every blocking assumption as a question. No code before I approve it.</li>
+          <li><strong>Plan, then wait for my "go".</strong> The plan states what's in, what's out, how we'll know it works, and every blocking assumption as a question. No code before I approve it. <span class="chip">My call</span></li>
           <li><strong>Tests first.</strong> A failing test, then the code that makes it pass.</li>
-          <li><strong>Review in proportion to risk.</strong> Routine work gets an automated code review. High-risk work also gets a security threat model, a written spec and, where allowed, Codex's critique.</li>
+          <li><strong>Review in proportion to risk.</strong> Routine work gets an automated code review. High-risk work also gets a security threat model, a written spec and, where allowed, Codex's critique. <span class="chip">Codex, on risky work</span></li>
           <li><strong>Prove it.</strong> "Done" means real test output and the repo's own checks, not a claim that it passed. When a feature has a result a person can see, the agent also runs the app and checks it against the plan.</li>
-          <li><strong>One small PR per concern</strong>, each in its own isolated copy of the repository, so parallel sessions never collide.</li>
+          <li><strong>One small PR per concern</strong>, each in its own isolated copy of the repository, so parallel sessions never collide. <span class="chip">My call to merge</span></li>
         </ol>
       </section>
 
