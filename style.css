@@ -539,6 +539,8 @@ h3 {
   .essay .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .risk { font-size: var(--text-base); }
   .risk th, .risk td { padding: var(--space-3); }
+  /* The high-risk lane carries the longest cells, so it gets the widest column. */
+  .risk thead th:last-child { width: 34%; }
   .essay .flow li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 }
 
