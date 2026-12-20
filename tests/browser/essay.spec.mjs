@@ -129,6 +129,21 @@ test('contents links name the sections in order and reach them', async ({ page }
   }
 });
 
+test('the essay opens with the roles, the flow and the risk table; the tools come late', async ({ page }) => {
+  await open(page, 1280);
+  const headings = (await body(page).locator('section > h2').allTextContents()).map((n) => n.trim());
+  expect(headings).toEqual([
+    'Who does what',
+    'How a piece of work flows',
+    'Process sized by risk',
+    'The second opinion',
+    'Guardrails',
+    'The tools',
+    'A setup that keeps changing',
+    'What this means for a team',
+  ]);
+});
+
 test('the essay carries the five diagrams, and only the flow is hidden', async ({ page }) => {
   await open(page, 1280);
   const classes = await page.locator('.diagram').evaluateAll((els) => els.map((el) => el.classList[0]));

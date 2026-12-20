@@ -37,12 +37,12 @@
       <details>
       <summary class="toc-h">Contents</summary>
       <ol>
-        <li><a href="#tools">The tools</a></li>
         <li><a href="#who">Who does what</a></li>
         <li><a href="#flow">How a piece of work flows</a></li>
         <li><a href="#risk">Process sized by risk</a></li>
         <li><a href="#second-opinion">The second opinion</a></li>
         <li><a href="#guardrails">Guardrails</a></li>
+        <li><a href="#tools">The tools</a></li>
         <li><a href="#improves">A setup that keeps changing</a></li>
         <li><a href="#team">What this means for a team</a></li>
       </ol>
@@ -50,17 +50,6 @@
     </nav>
 
     <div class="essay-body">
-      <section id="tools">
-        <h2>The tools</h2>
-        <ul>
-          <li><strong>Claude Code</strong> (Anthropic) is the main agent. Smaller models handle search and lookups.</li>
-          <li><strong>Codex CLI</strong> (OpenAI) is the second opinion: a different provider, read-only, and used only where that's allowed.</li>
-          <li><strong>Zed</strong> is where I read and review the code.</li>
-          <li><strong>GitHub</strong> holds every change as a small pull request.</li>
-        </ul>
-        <p>All of it lives in one versioned repository. The files <em>are</em> the live setup: change one and the next session behaves differently.</p>
-      </section>
-
       <section id="who">
         <h2>Who does what</h2>
         <p>Three roles, and only one of them decides.</p>
@@ -151,6 +140,17 @@
         </ul>
         <p>Finished code also goes through deterministic tools, not only AI opinions. Each repository is set up to declare a check for each area a change can break, such as security, accessibility or performance, and every change runs the checks for the areas it touches. An area with no check is reported as a gap, not passed over.</p>
         <p>When in doubt, the agent stops and asks.</p>
+      </section>
+
+      <section id="tools">
+        <h2>The tools</h2>
+        <ul>
+          <li><strong>Claude Code</strong> (Anthropic) is the main agent. Smaller models handle search and lookups.</li>
+          <li><strong>Codex CLI</strong> (OpenAI) is the second opinion: a different provider, read-only, and used only where that's allowed.</li>
+          <li><strong>Zed</strong> is where I read and review the code.</li>
+          <li><strong>GitHub</strong> holds every change as a small pull request.</li>
+        </ul>
+        <p>All of it lives in one versioned repository. The files <em>are</em> the live setup: change one and the next session behaves differently.</p>
       </section>
 
       <section id="improves">
