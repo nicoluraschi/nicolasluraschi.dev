@@ -82,6 +82,38 @@ for (const { url } of PAGES) {
   });
 }
 
+test('the home header names the site, then links the essay and the CV in a site nav', async ({ page }) => {
+  const header = page.locator('header.site-header');
+  await expect(header.locator('> a')).toHaveAttribute('href', '/');
+  const nav = header.getByRole('navigation', { name: 'Site' });
+  const links = await nav.locator('a').evaluateAll((els) => els.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
+  expect(links).toEqual([['How I work', '/how-i-work'], ['CV', '/luraschi-cv.pdf']]);
+});
+
+for (const width of [320, 768, 1280]) {
+  test(`at ${width}px the home header links sit on one row, none on top of another`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => document.fonts.ready);
+    const boxes = await page.locator('header.site-header a').evaluateAll(
+      (els) => els.map((a) => a.getBoundingClientRect()).map(({ top, left, right }) => ({ top, left, right })));
+    expect(boxes).toHaveLength(3);
+    for (const box of boxes) expect(Math.abs(box.top - boxes[0].top)).toBeLessThan(1);
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i].left).toBeGreaterThan(boxes[i - 1].right);
+  });
+}
+
+test('at 320px with a 20px root font the home header wraps instead of breaking labels or overflowing', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.addStyleTag({ content: 'html { font-size: 20px; }' });
+  await page.evaluate(() => document.fonts.ready);
+  const lines = await page.locator('header.site-header a').evaluateAll((els) => els.map((a) => a.getClientRects().length));
+  expect(lines).toEqual([1, 1, 1]);
+  const header = await page.locator('header.site-header').evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+  expect(header.scroll).toBeLessThanOrEqual(header.client);
+  const rights = await page.locator('header.site-header a').evaluateAll((els) => els.map((a) => a.getBoundingClientRect().right));
+  for (const right of rights) expect(right).toBeLessThanOrEqual(320);
+});
+
 test('the How I work with AI section links the essay', async ({ page }) => {
   const ai = page.getByRole('region', { name: 'How I work with AI' });
   await expect(ai.locator('a[href="/how-i-work"]')).toHaveCount(1);

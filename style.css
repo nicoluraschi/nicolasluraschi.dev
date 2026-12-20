@@ -178,10 +178,13 @@ a[href^="https:"]::after {
 .site-header {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;              /* with a larger root font, the nav drops below instead of overflowing */
   align-items: center;
-  gap: var(--space-4);
+  gap: 0 var(--space-4);
 }
+.site-header nav { display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
 .site-header a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;          /* 44px tap target */

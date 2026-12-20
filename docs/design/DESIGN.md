@@ -17,6 +17,7 @@ Hand-written HTML + one CSS file. No JavaScript, no build step. Direction "H3" (
 
 ## Structure (home)
 header > main (hero, Selected work, About, How I work with AI, Experience, Toolbox, Contact) > footer.
+- Header: the domain link home on the left; on the right a `nav` labelled "Site" with How I work (`/how-i-work`) and CV (the hero, Contact and footer say "CV (PDF)"; the header's short label keeps the three links on one row down to 320px). With a larger root font the nav wraps below the domain instead of overflowing (`tests/browser/content.spec.mjs`). The essay's header keeps its own two links.
 - Section labels: from 70em, a section whose content is `.prose` or `dl.toolbox` (About, How I work with AI, Toolbox, Contact) sets its `.sec-h` in the hero's left column (5fr), level with the first line of its content, which takes the right column (7fr). Selected work and Experience keep the label above, since their items already split 5/7. Narrower screens and print: label above. Sections stay `--space-6` apart (`tests/browser/home-layout.spec.mjs`).
 - Hero: `.hero-head` (name, role, location) + `.hero-body` (the lead, at most two sentences; a `p.meta` key-facts line; `ul.links` with CV, LinkedIn and Email, the same targets as Contact). Two columns from 45em.
 - About: `.prose` paragraphs, the last one the languages line.
